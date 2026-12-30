@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For You — 2027</title>
+
+  <!-- Google Fonts: Handwritten & Romantic Serif/Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal2027: '#0D5C63',
+            deepPine: '#083B40',
+            softSage: '#8ABEB7',
+            cloudWhite: '#F4F9F9',
+            champagne: '#D4AF72',
+            champagneLight: '#EFE0BE',
+            creamPaper: '#FCFBF7',
+          },
+          fontFamily: {
+            hand: ['Caveat', 'cursive'],
+            script: ['Dancing Script', 'cursive'],
+            serifLetter: ['Lora', 'serif'],
+            sansSoft: ['Quicksand', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       ROOT & SAFE-AREA SETUP (Optimized for iPhone 11 Notch & Home Bar)
+       ===================================================================== */
+    :root {
+      --teal-2027: #0D5C63;
+      --deep-pine: #083B40;
+      --soft-sage: #8ABEB7;
+      --cloud-white: #F4F9F9;
+      --champagne: #D4AF72;
+      --champagne-light: #EFE0BE;
+      --cream-paper: #FCFBF7;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background-color: var(--cloud-white);
+      color: var(--deep-pine);
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    /* =====================================================================
+       1. RICHER AMBIENT BACKGROUND EFFECTS (Aurora + Bokeh + Grain)
+       ===================================================================== */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background:
+        radial-gradient(ellipse 80% 60% at 15% 20%, rgba(138, 190, 183, 0.55) 0%, transparent 60%),
+        radial-gradient(ellipse 75% 65% at 85% 25%, rgba(13, 92, 99, 0.24) 0%, transparent 58%),
+        radial-gradient(ellipse 85% 70% at 50% 88%, rgba(8, 59, 64, 0.22) 0%, transparent 60%),
+        radial-gradient(circle at 68% 58%, rgba(212, 175, 114, 0.18) 0%, transparent 45%),
+        linear-gradient(145deg, #F4F9F9 0%, #E6F1F0 45%, #DCEAE8 100%);
+      background-size: 160% 160%;
+      animation: auroraShift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraShift {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 60% 40%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* Subtle tactile luxury paper grain overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image:
+        radial-gradient(rgba(8, 59, 64, 0.08) 0.7px, transparent 0.7px),
+        radial-gradient(rgba(212, 175, 114, 0.09) 0.7px, transparent 0.7px);
+      background-size: 22px 22px, 34px 34px;
+      background-position: 0 0, 11px 11px;
+    }
+
+    /* Floating bokeh & ambient particles container */
+    #ambientParticles {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .bokeh-orb {
+      position: absolute;
+      bottom: -80px;
+      border-radius: 9999px;
+      filter: blur(2px);
+      opacity: 0;
+      animation: driftUp var(--dur, 18s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .ambient-glyph {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      pointer-events: none;
+      animation: driftUpSway var(--dur, 16s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes driftUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      12% { opacity: var(--max-op, 0.45); }
+      85% { opacity: var(--max-op, 0.45); }
+      100% { transform: translateY(-118vh) scale(1.15); opacity: 0; }
+    }
+
+    @keyframes driftUpSway {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: var(--max-op, 0.55); }
+      50% { transform: translateY(-58vh) translateX(18px) rotate(12deg); }
+      85% { opacity: var(--max-op, 0.55); }
+      100% { transform: translateY(-118vh) translateX(-14px) rotate(-10deg); opacity: 0; }
+    }
+
+    /* Paper card texture */
+    .paper-texture {
+      background-color: var(--cream-paper);
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(13, 92, 99, 0.018) 0px,
+          rgba(13, 92, 99, 0.018) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(rgba(8, 59, 64, 0.035) 1px, transparent 0);
+      background-size: 100% 100%, 24px 24px;
+    }
+
+    /* =====================================================================
+       2. ORNATE 3D INTERACTIVE ENVELOPE
+       ===================================================================== */
+    .envelope-stage {
+      perspective: 1300px;
+      position: relative;
+    }
+
+    /* Luminous soft halo behind envelope */
+    .envelope-aura {
+      position: absolute;
+      inset: -38px -28px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(212, 175, 114, 0.34) 0%,
+        rgba(138, 190, 183, 0.28) 42%,
+        transparent 72%
+      );
+      filter: blur(22px);
+      z-index: 0;
+      animation: auraBreath 4.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes auraBreath {
+      0%, 100% { transform: scale(0.96); opacity: 0.75; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      z-index: 2;
+      width: min(344px, 89vw);
+      height: 232px;
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .envelope-wrapper:hover:not(.opened) {
+      transform: translateY(-7px) scale(1.02);
+    }
+
+    .envelope-wrapper:active:not(.opened) {
+      transform: translateY(-2px) scale(0.99);
+    }
+
+    .envelope-shadow {
+      position: absolute;
+      inset: auto 8% -22px 8%;
+      height: 30px;
+      background: radial-gradient(ellipse at center, rgba(8, 59, 64, 0.36) 0%, transparent 72%);
+      filter: blur(7px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: linear-gradient(155deg, #13747C 0%, #0D5C63 52%, #083B40 100%);
+      box-shadow:
+        0 26px 48px -18px rgba(8, 59, 64, 0.5),
+        0 0 0 1px rgba(212, 175, 114, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+    }
+
+    /* Inner flap stitched lining visible when open */
+    .envelope-inner-lining {
+      position: absolute;
+      inset: 10px;
+      border-radius: 10px;
+      border: 1.5px dashed rgba(212, 175, 114, 0.55);
+      background: linear-gradient(180deg, rgba(138, 190, 183, 0.14) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* Inner letter peek card */
+    .envelope-letter-peek {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 16px;
+      bottom: 16px;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #FCFBF7 0%, #F3EFE4 100%);
+      border: 1px solid rgba(212, 175, 114, 0.55);
+      box-shadow: 0 6px 18px rgba(8, 59, 64, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      z-index: 2;
+      transform: translateY(0);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+    }
+
+    .envelope-wrapper.opened .envelope-letter-peek {
+      transform: translateY(-102px);
+    }
+
+    /* Side & bottom triangular folds */
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .envelope-front-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #116D75 0%, #0B4E54 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+
+    .envelope-front-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(225deg, #10676F 0%, #09474D 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+
+    .envelope-front-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #083B40 0%, #0D5C63 65%, #127078 100%);
+      clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+      box-shadow: inset 0 2px 0 rgba(212, 175, 114, 0.32);
+    }
+
+    /* Embossed double-line champagne gold border overlay */
+    .envelope-gold-frame {
+      position: absolute;
+      inset: 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(212, 175, 114, 0.65);
+      box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 4px rgba(239, 224, 190, 0.25);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* Vintage 2027 postage stamp */
+    .vintage-stamp {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 6;
+      width: 48px;
+      height: 58px;
+      background: #FCFBF7;
+      border-radius: 2px;
+      padding: 4px;
+      box-shadow: 0 3px 8px rgba(8, 59, 64, 0.28);
+      border: 2px dotted rgba(8, 59, 64, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transform: rotate(3deg);
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .vintage-stamp-inner {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(212, 175, 114, 0.7);
+      background: linear-gradient(160deg, rgba(138, 190, 183, 0.22) 0%, rgba(13, 92, 99, 0.14) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+
+    /* Postmark cancellation stamp */
+    .postmark {
+      position: absolute;
+      top: 18px;
+      right: 52px;
+      z-index: 6;
+      width: 56px;
+      height: 56px;
+      opacity: 0.55;
+      pointer-events: none;
+      transform: rotate(-14deg);
+      transition: opacity 0.35s ease;
+    }
+
+    .envelope-wrapper.opened .vintage-stamp,
+    .envelope-wrapper.opened .postmark {
+      opacity: 0.25;
+    }
+
+    /* Satin ribbon accent peeking from flap edges */
+    .ribbon-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 52%;
+      height: 8px;
+      transform: translateY(-50%);
+      background: linear-gradient(
+        90deg,
+        rgba(212, 175, 114, 0.18) 0%,
+        rgba(239, 224, 190, 0.55) 50%,
+        rgba(212, 175, 114, 0.18) 100%
+      );
+      border-top: 1px solid rgba(239, 224, 190, 0.45);
+      border-bottom: 1px solid rgba(212, 175, 114, 0.45);
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .envelope-wrapper.opened .ribbon-line {
+      opacity: 0;
+    }
+
+    /* Top flap that flips open in 3D */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58%;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.34, 1.36, 0.64, 1);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .envelope-flap-shape {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(180deg, #167880 0%, #0D5C63 85%, #09484E 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      box-shadow: inset 0 2px 0 rgba(239, 224, 190, 0.45);
+      filter: drop-shadow(0 8px 10px rgba(8, 59, 64, 0.28));
+      position: relative;
+    }
+
+    /* Gold stitched trim along the flap triangle */
+    .envelope-flap-trim {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .envelope-wrapper.opened .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Scalloped Champagne-Gold & Teal Wax Seal with Shimmer */
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 7;
+      width: 90px;
+      height: 90px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #EFE0BE 0%, #D4AF72 48%, #9D7A41 100%);
+      box-shadow:
+        0 10px 22px rgba(8, 59, 64, 0.45),
+        0 0 0 3px rgba(13, 92, 99, 0.65),
+        inset 0 2px 5px rgba(255, 255, 255, 0.65),
+        inset 0 -4px 8px rgba(85, 62, 22, 0.45);
+      border: 2.5px dotted rgba(252, 251, 247, 0.72);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #083B40;
+      text-align: center;
+      padding: 6px;
+      overflow: hidden;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      animation: sealPulse 2.6s ease-in-out infinite;
+    }
+
+    /* Shimmer sweep across the wax seal */
+    .wax-seal::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -120%;
+      width: 70%;
+      height: 200%;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.6) 50%,
+        transparent 80%
+      );
+      transform: rotate(20deg);
+      animation: sealShimmer 3.6s ease-in-out infinite;
+    }
+
+    @keyframes sealShimmer {
+      0%, 55% { left: -120%; }
+      100% { left: 170%; }
+    }
+
+    .envelope-wrapper.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.45) rotate(-18deg);
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.06); }
+    }
+
+    /* Burst confetti particles on envelope click */
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 16px;
+      animation: burstFly var(--bdur, 1.1s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--bx, 0px), var(--by, -80px)) scale(1.15) rotate(var(--brot, 180deg));
+        opacity: 0;
+      }
+    }
+
+    /* =====================================================================
+       CONTENT REVEAL & FLOATING STICKER ANIMATIONS
+       ===================================================================== */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-9px) rotate(calc(var(--rot, 0deg) + 4deg)); }
+    }
+
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(8px) rotate(calc(var(--rot, 0deg) - 4deg)); }
+    }
+
+    .sticker-float {
+      animation: floatSlow 4.8s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .sticker-float-alt {
+      animation: floatAlt 5.4s ease-in-out infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Photo booth strip styling */
+    .photo-strip {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 10px 10px 16px 10px;
+      box-shadow:
+        0 14px 32px -12px rgba(8, 59, 64, 0.24),
+        0 2px 6px rgba(8, 59, 64, 0.08);
+      border: 1px solid rgba(138, 190, 183, 0.55);
+      transition: transform 0.35s ease;
+    }
+
+    .photo-strip:hover {
+      transform: translateY(-4px) rotate(0deg) !important;
+    }
+
+    .photo-frame {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background-color: #E7F0EF;
+      position: relative;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Polaroid washi tape accent */
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 68px;
+      height: 20px;
+      background: rgba(212, 175, 114, 0.48);
+      border-left: 2px dashed rgba(13, 92, 99, 0.28);
+      border-right: 2px dashed rgba(13, 92, 99, 0.28);
+      box-shadow: 0 2px 5px rgba(8, 59, 64, 0.1);
+      z-index: 10;
+    }
+
+    /* Music equalizer bars when playing */
+    .eq-bar {
+      width: 3px;
+      border-radius: 99px;
+      background: #F4F9F9;
+      transition: height 0.2s ease;
+    }
+
+    .playing .eq-bar-1 { animation: eq 0.75s ease-in-out infinite; }
+    .playing .eq-bar-2 { animation: eq 0.55s ease-in-out infinite 0.15s; }
+    .playing .eq-bar-3 { animation: eq 0.85s ease-in-out infinite 0.3s; }
+
+    @keyframes eq {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-softSage/50 selection:text-deepPine">
+
+  <!-- Animated Aurora Mesh Gradient, Ambient Particles & Tactile Grain -->
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <div id="ambientParticles" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       AUDIO ELEMENT: "Sa'yo" by Silent Sanctuary
+       HOW TO ADD YOUR OWN MP3 FOR GITHUB PAGES:
+       1. Place your audio file in the SAME folder as this index.html file.
+       2. Rename the file to: sayo.mp3
+       3. Commit & push both index.html and sayo.mp3 to your GitHub repo.
+       If sayo.mp3 is not uploaded yet, a gentle Web Audio chime plays as a fallback!
+       ===================================================================== -->
+  <audio id="bgMusic" src="sayo.mp3" loop preload="auto"></audio>
+
+  <!-- Floating Play / Pause Toggle Button -->
+  <button
+    id="musicToggle"
+    type="button"
+    aria-label="Toggle music playback"
+    class="fixed z-50 bottom-5 right-4 sm:bottom-6 sm:right-6 flex items-center gap-2.5 rounded-full bg-teal2027 text-cloudWhite px-4 py-2.5 shadow-lg shadow-deepPine/25 border border-champagne/50 backdrop-blur-md transition-all duration-300 opacity-0 pointer-events-none hover:bg-deepPine active:scale-95"
+    style="margin-bottom: var(--safe-bottom);"
+  >
+    <div id="eqBars" class="flex items-end gap-[2.5px] h-4 w-4 justify-center">
+      <span class="eq-bar eq-bar-1 h-1.5"></span>
+      <span class="eq-bar eq-bar-2 h-2.5"></span>
+      <span class="eq-bar eq-bar-3 h-1.5"></span>
+    </div>
+    <span id="musicLabel" class="text-xs font-semibold tracking-wide">Play Sa'yo</span>
+  </button>
+
+  <!-- Soft toast message for fallback chime note -->
+  <div
+    id="audioNotice"
+    class="fixed z-50 bottom-20 right-4 left-4 sm:left-auto sm:w-80 bg-creamPaper/95 border border-champagne/60 text-deepPine rounded-2xl p-3 shadow-xl text-xs leading-relaxed opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <p class="font-semibold text-teal2027 mb-0.5">Playing gentle chime preview</p>
+    <p>Upload <code class="bg-softSage/40 px-1 rounded">sayo.mp3</code> next to <code class="bg-softSage/40 px-1 rounded">index.html</code> on GitHub to hear <em>Sa'yo</em> by Silent Sanctuary.</p>
+  </div>
+
+  <!-- =====================================================================
+       SECTION 1: OPENING SCREEN (ORNATE INTERACTIVE ENVELOPE)
+       ===================================================================== -->
+  <section
+    id="openingScreen"
+    class="min-h-[100svh] w-full flex flex-col items-center justify-center px-5 py-10 relative transition-all duration-700"
+  >
+    <!-- Subtle top label -->
+    <div class="text-center mb-9 sm:mb-11 relative z-10">
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-creamPaper/75 backdrop-blur-sm border border-champagne/50 text-teal2027 text-[11px] font-semibold tracking-[0.2em] uppercase mb-3 shadow-sm">
+        <span class="text-champagne">✦</span>
+        <span>Special Delivery • 2027</span>
+        <span class="text-champagne">✦</span>
+      </span>
+      <h1 class="font-script text-4xl sm:text-5xl text-deepPine leading-tight drop-shadow-sm">
+        Open when you're ready
+      </h1>
+      <p class="text-sm text-teal2027/90 mt-1.5">
+        Turn your volume up a little for the full moment
+      </p>
+    </div>
+
+    <!-- Ornate 3D Envelope -->
+    <div class="envelope-stage">
+      <div class="envelope-aura"></div>
+
+      <div
+        id="envelope"
+        class="envelope-wrapper"
+        role="button"
+        tabindex="0"
+        aria-label="Click to open the envelope and read your letter"
+      >
+        <div class="envelope-shadow"></div>
+        <div class="envelope-back">
+          <div class="envelope-inner-lining"></div>
+        </div>
+
+        <!-- Inner letter peek -->
+        <div class="envelope-letter-peek">
+          <span class="text-champagne text-xl leading-none mb-1">✦</span>
+          <p class="font-hand text-2xl text-deepPine leading-snug">For my favorite person</p>
+          <p class="text-[10px] text-teal2027/80 mt-1 tracking-[0.2em] uppercase">2026 — 2027</p>
+        </div>
+
+        <!-- Front triangular folds -->
+        <div class="envelope-front">
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom"></div>
+        </div>
+
+        <!-- Embossed champagne-gold double frame -->
+        <div class="envelope-gold-frame"></div>
+
+        <!-- Delicate botanical SVG corner flourishes -->
+        <svg class="absolute bottom-2.5 left-2.5 w-11 h-11 text-champagneLight/75 z-[4] pointer-events-none" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M6 42 C6 24, 18 14, 34 10" stroke-linecap="round"/>
+          <path d="M14 31 C11 26, 13 21, 18 20 C19 25, 17 29, 14 31 Z" fill="currentColor" fill-opacity="0.22"/>
+          <path d="M22 22 C21 16, 24 12, 29 12 C28 17, 26 21, 22 22 Z" fill="currentColor" fill-opacity="0.22"/>
+          <circle cx="35" cy="9" r="2" fill="currentColor"/>
+        </svg>
+
+        <svg class="absolute bottom-2.5 right-2.5 w-11 h-11 text-champagneLight/75 z-[4] pointer-events-none -scale-x-100" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M6 42 C6 24, 18 14, 34 10" stroke-linecap="round"/>
+          <path d="M14 31 C11 26, 13 21, 18 20 C19 25, 17 29, 14 31 Z" fill="currentColor" fill-opacity="0.22"/>
+          <path d="M22 22 C21 16, 24 12, 29 12 C28 17, 26 21, 22 22 Z" fill="currentColor" fill-opacity="0.22"/>
+          <circle cx="35" cy="9" r="2" fill="currentColor"/>
+        </svg>
+
+        <!-- Subtle satin ribbon band -->
+        <div class="ribbon-line"></div>
+
+        <!-- Circular postmark cancellation stamp -->
+        <svg class="postmark text-champagneLight" viewBox="0 0 80 80" fill="none" stroke="currentColor">
+          <circle cx="40" cy="40" r="32" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <circle cx="40" cy="40" r="24" stroke-width="1"/>
+          <text x="40" y="34" text-anchor="middle" font-size="8" fill="currentColor" stroke="none" font-family="Quicksand, sans-serif" letter-spacing="1.2">MANILA</text>
+          <text x="40" y="45" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none" font-family="Quicksand, sans-serif">DEC 31</text>
+          <text x="40" y="55" text-anchor="middle" font-size="7.5" fill="currentColor" stroke="none" font-family="Quicksand, sans-serif" letter-spacing="1">2026</text>
+        </svg>
+
+        <!-- Vintage 2027 postage stamp -->
+        <div class="vintage-stamp">
+          <div class="vintage-stamp-inner">
+            <svg class="w-4 h-4 text-teal2027" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+            <span class="text-[9px] font-bold text-deepPine tracking-wider leading-none mt-0.5">2027</span>
+            <span class="text-[6px] uppercase tracking-widest text-teal2027/85 font-semibold">LOVE</span>
+          </div>
+        </div>
+
+        <!-- Top flap with gold stitched SVG trim -->
+        <div class="envelope-flap">
+          <div class="envelope-flap-shape">
+            <svg class="envelope-flap-trim" viewBox="0 0 344 134" preserveAspectRatio="none">
+              <polyline points="14,6 172,126 330,6" fill="none" stroke="rgba(239, 224, 190, 0.72)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Shimmering Scalloped Gold Wax Seal -->
+        <div class="wax-seal">
+          <svg class="w-4 h-4 mb-0.5 text-deepPine" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span class="text-[9.5px] font-bold uppercase tracking-wider leading-tight text-deepPine">
+            Tap to<br/>Open
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <p class="mt-10 text-xs text-teal2027/85 font-medium tracking-wide flex items-center gap-1.5 relative z-10">
+      <span>Tap the gold wax seal</span>
+      <span class="inline-block animate-bounce text-champagne">♪</span>
+    </p>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: REVEALED CONTENT (PHOTO BOOTH STRIPS + STICKERS + LETTER)
+       ===================================================================== -->
+  <main
+    id="revealedContent"
+    class="hidden w-full max-w-2xl mx-auto px-4 sm:px-6 pt-10 pb-28 sm:py-16 relative z-10"
+  >
+    <!-- Header Intro -->
+    <div id="introHeader" class="reveal-section text-center mb-8 sm:mb-12">
+      <p class="text-[11px] uppercase tracking-[0.26em] text-teal2027 font-semibold mb-2">
+        Now Playing • Sa'yo — Silent Sanctuary
+      </p>
+      <h2 class="font-script text-4xl sm:text-5xl text-deepPine">
+        Our Little Photo Booth
+      </h2>
+      <p class="text-sm text-deepPine/80 mt-2 max-w-md mx-auto">
+        Every frame is a reminder of how lucky I am to walk into 2027 with you.
+      </p>
+    </div>
+
+    <!-- =================================================================
+         2 PHOTO BOOTH STRIPS (3 photo frames each) + FLOATING STICKERS
+         HOW TO SWAP IN YOUR OWN PHOTOS:
+         Replace each <svg>...</svg> placeholder inside .photo-frame with:
+         <img src="photo1.jpg" alt="Our memory 1" />
+         ================================================================= -->
+    <section
+      id="photoBoothSection"
+      class="reveal-section relative py-6 px-1 sm:px-4 mb-12 sm:mb-16"
+    >
+      <!-- Scattered Cute Floating Stickers -->
+      <div class="sticker-float absolute -top-2 left-1 sm:left-2 text-2xl sm:text-3xl z-20" style="--rot: -14deg;">✨</div>
+      <div class="sticker-float-alt absolute top-16 -left-1 sm:-left-3 text-2xl z-20" style="--rot: 10deg;">🤍</div>
+      <div class="sticker-float absolute -top-3 right-2 sm:right-4 text-2xl sm:text-3xl z-20" style="--rot: 12deg;">🌸</div>
+      <div class="sticker-float-alt absolute top-1/3 -right-1 sm:-right-4 text-2xl z-20" style="--rot: -10deg;">🎵</div>
+      <div class="sticker-float absolute bottom-14 -left-1 sm:-left-3 text-2xl z-20" style="--rot: -8deg;">⭐</div>
+      <div class="sticker-float-alt absolute bottom-2 right-1 sm:right-2 text-2xl sm:text-3xl z-20" style="--rot: 15deg;">💌</div>
+
+      <!-- Floating tiny heart SVG sticker -->
+      <svg
+        class="sticker-float absolute bottom-1/3 left-1/2 -translate-x-1/2 w-8 h-8 text-champagne drop-shadow z-20 hidden min-[375px]:block"
+        style="--rot: 8deg;"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+      </svg>
+
+      <!-- Two Photo Strips Grid (side-by-side on iPhone 11 414px width!) -->
+      <div class="grid grid-cols-1 min-[360px]:grid-cols-2 gap-4 sm:gap-7 items-start relative z-10">
+
+        <!-- STRIP 1 (3 photo frames) -->
+        <div class="photo-strip relative -rotate-2 mt-0">
+          <div class="washi-tape"></div>
+
+          <div class="flex flex-col gap-2.5">
+            <!-- Photo Slot 1 -->
+            <div class="photo-frame">
+              <img src="images/4.jpeg" alt="Memory 1"><!-- Replace this div with: <img src="photo1.jpg" alt="Memory 1" /> -->
+              <div class="w-full h-full bg-gradient-to-br from-[#8ABEB7]/60 via-[#D4E6E4] to-[#0D5C63]/35 flex flex-col items-center justify-center p-2 text-center">
+                <svg class="w-8 h-8 text-deepPine/75 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                <span class="text-[10px] font-semibold text-deepPine/80">Photo 01</span>
+              </div>
+            </div>
+
+            <!-- Photo Slot 2 -->
+            <div class="photo-frame">
+              <img src="images/6.jpeg" alt="Memory 2"><!-- Replace this div with: <img src="photo2.jpg" alt="Memory 2" /> -->
+              <div class="w-full h-full bg-gradient-to-tr from-[#0D5C63]/30 via-[#8ABEB7]/45 to-[#F4F9F9] flex flex-col items-center justify-center p-2 text-center">
+                <svg class="w-8 h-8 text-teal2027/85 mb-1" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="text-[10px] font-semibold text-deepPine/80">Photo 02</span>
+              </div>
+            </div>
+
+            <!-- Photo Slot 3 -->
+            <div class="photo-frame">
+              <img src="images/2.jpeg" alt="Memory 3"><!-- Replace this div with: <img src="photo3.jpg" alt="Memory 3" /> -->
+              <div class="w-full h-full bg-gradient-to-bl from-[#D4AF72]/35 via-[#D4E6E4] to-[#FCFBF7] flex flex-col items-center justify-center p-2 text-center">
+                <svg class="w-8 h-8 text-deepPine/75 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                </svg>
+                <span class="text-[10px] font-semibold text-deepPine/80">Photo 03</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 text-center">
+            <p class="font-hand text-xl text-deepPine leading-none">Always Us</p>
+            <p class="text-[9px] tracking-[0.22em] text-teal2027/85 uppercase mt-1">2026–2027</p>
+          </div>
+        </div>
+
+        <!-- STRIP 2 (3 photo frames) -->
+        <div class="photo-strip relative rotate-2 min-[360px]:mt-8">
+          <div class="washi-tape" style="transform: translateX(-50%) rotate(3deg);"></div>
+
+          <div class="flex flex-col gap-2.5">
+            <!-- Photo Slot 4 -->
+            <div class="photo-frame">
+              <img src="images/1.jpeg" alt="Memory 4"><!-- Replace this div with: <img src="photo4.jpg" alt="Memory 4" /> -->
+              <div class="w-full h-full bg-gradient-to-tr from-[#083B40]/25 via-[#8ABEB7]/45 to-[#F4F9F9] flex flex-col items-center justify-center p-2 text-center">
+                <svg class="w-8 h-8 text-teal2027/85 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M9 18V5l12-2v13"/>
+                  <circle cx="6" cy="18" r="3"/>
+                  <circle cx="18" cy="16" r="3"/>
+                </svg>
+                <span class="text-[10px] font-semibold text-deepPine/80">Photo 04</span>
+              </div>
+            </div>
+
+            <!-- Photo Slot 5 -->
+            <div class="photo-frame">
+              <img src="images/3.jpeg" alt="Memory 5"><!-- Replace this div with: <img src="photo5.jpg" alt="Memory 5" /> -->
+              <div class="w-full h-full bg-gradient-to-br from-[#D4E6E4] via-[#EFE0BE]/45 to-[#0D5C63]/30 flex flex-col items-center justify-center p-2 text-center">
+                <svg class="w-8 h-8 text-deepPine/75 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+                <span class="text-[10px] font-semibold text-deepPine/80">Photo 05</span>
+              </div>
+            </div>
+
+            <!-- Photo Slot 6 -->
+            <div class="photo-frame">
+              <img src="images/5.jpeg" alt="Memory 6">><!-- Replace this div with: <img src="photo6.jpg" alt="Memory 6" /> -->
+              <div class="w-full h-full bg-gradient-to-tl from-[#0D5C63]/35 via-[#8ABEB7]/40 to-[#FCFBF7] flex flex-col items-center justify-center p-2 text-center">
+                <svg class="w-8 h-8 text-teal2027/85 mb-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <path d="M12 3l1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3z"/>
+                </svg>
+                <span class="text-[10px] font-semibold text-deepPine/80">Photo 06</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 text-center">
+            <p class="font-hand text-xl text-deepPine leading-none">Favorite Days</p>
+            <p class="text-[9px] tracking-[0.22em] text-teal2027/85 uppercase mt-1">2026–2027</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3: HEARTFELT LOVE LETTER CARD
+         Edit the text inside <article> below to personalize your message!
+         ================================================================= -->
+    <section id="letterSection" class="reveal-section relative">
+      <div class="paper-texture rounded-2xl p-6 sm:p-10 shadow-xl shadow-deepPine/15 border border-champagne/60 relative overflow-hidden">
+        <!-- Corner champagne accents -->
+        <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-champagne/75 rounded-tl-md"></div>
+        <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-champagne/75 rounded-tr-md"></div>
+        <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-champagne/75 rounded-bl-md"></div>
+        <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-champagne/75 rounded-br-md"></div>
+
+        <!-- Subtle Header Stamp -->
+        <div class="flex items-center justify-between border-b border-softSage/40 pb-4 mb-6">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.22em] text-teal2027 font-semibold">December 31, 2026</p>
+            <h3 class="font-script text-3xl sm:text-4xl text-deepPine mt-1">Hi betloggg,</h3>
+          </div>
+          <div class="w-11 h-11 rounded-full bg-champagneLight/45 border border-champagne/60 flex items-center justify-center text-teal2027">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Editable Letter Body -->
+        <article class="font-serifLetter text-[15px] sm:text-base leading-[1.9] text-deepPine/90 space-y-5">
+          <p>
+            Ang bilis ng panahon no? parang kailan lang ang sungit sungit pa ng kilay mo joke lungs. dati kasi talaga ang sungit ng aura mo e 'di ko malilimutan 'yon HAHAHAHHA, letter ba talaga to? ginawa ko pala to kanina be nong sabi mo tulog na tayo HAHAHA I lied. nyak 'wag mo isipin bg music ah nagagandahan lang me.
+          </p>
+          <p>
+            sobrang thankful ako be kasi anjan ka, anjan ka para kupalin ako lagi HAHAHA daya mo na surprise ako don sa letter mo nong pasko at sobrang na guilt ako kasi wala man lang ako. oi 'di ko to ginawa kasi ginawan mo 'ko ah pero tenkss sa idea HAHAHA wala kasi talaga ako idea non e daya 'di dumaan sa fyp ko.
+          <p>
+            I hope be na this year 2027 brings us more joy love and hope. tangnina 'di talaga ako marunong gumawa letter be jusqlord, pero be sa mga oras na nag da-doubt ka sa sarili mo, always think na nandito lang ako sa bahay namin.
+          </p>
+          <p>
+            serious na. Thank you so much for being part of my 2026. Sa lahat ng pinagdaanan natin this year sa mga tawanan, mga simpleng usap, asaran, tampuhan pati na rin sa pagod, isa ka sa mga pinaka-ipagpapasalamat kong nangyari sa buhay ko.
+
+this 2027 be, gusto kong i-remind sa'yo na wag ka magdalawang-isip na lapitan ako sa mga time na feeling mo nag-iisa ka. Kahit gaano pa ka busy o ka gulo ang mundo, nandito lang ako palagi para makinig, umintindi, at samahan ka. You never have to carry everything on your own.
+
+I love you, at sana hindi ka magsawa everytime na I express my love sa tuwing namimiss kita. I love youuuuuuuuu.
+
+<br><br>Here’s to more memories, more photo booth strips, and more years with you. Happy New Year, Charm!
+
+
+          </p>
+        </article>
+
+        <!-- Closing Signature -->
+        <div class="mt-8 pt-5 border-t border-softSage/40 flex flex-col items-end">
+          <p class="font-serifLetter italic text-sm text-teal2027 mb-1">Always yours,</p>
+          <p class="font-hand text-4xl text-deepPine leading-none">ban</p>
+        </div>
+      </div>
+
+      <!-- Subtle Replay Envelope Button -->
+      <div class="text-center mt-8">
+        <button
+          id="replayBtn"
+          type="button"
+          class="inline-flex items-center gap-2 text-xs font-semibold text-teal2027 hover:text-deepPine bg-creamPaper/80 border border-champagne/50 hover:bg-champagneLight/40 px-4 py-2 rounded-full transition-colors shadow-sm"
+        >
+          <span>↺</span>
+          <span>Close &amp; replay envelope</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const openingScreen = document.getElementById('openingScreen');
+    const revealedContent = document.getElementById('revealedContent');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicToggle = document.getElementById('musicToggle');
+    const musicLabel = document.getElementById('musicLabel');
+    const eqBars = document.getElementById('eqBars');
+    const audioNotice = document.getElementById('audioNotice');
+    const replayBtn = document.getElementById('replayBtn');
+    const revealSections = document.querySelectorAll('.reveal-section');
+    const ambientParticles = document.getElementById('ambientParticles');
+
+    let isOpened = false;
+    let isPlaying = false;
+    let usingFallbackChime = false;
+    let audioCtx = null;
+
+    // -----------------------------------------------------------------
+    // Spawn Ambient Bokeh Orbs & Delicate Floating Sparkles/Hearts
+    // -----------------------------------------------------------------
+    function initAmbientBackground() {
+      const orbColors = [
+        'rgba(138, 190, 183, 0.42)',
+        'rgba(212, 175, 114, 0.32)',
+        'rgba(255, 255, 255, 0.48)',
+        'rgba(13, 92, 99, 0.2)',
+      ];
+
+      for (let i = 0; i < 14; i++) {
+        const orb = document.createElement('span');
+        orb.className = 'bokeh-orb';
+        const size = 24 + Math.random() * 56;
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.left = `${Math.random() * 100}%`;
+        orb.style.background = orbColors[i % orbColors.length];
+        orb.style.setProperty('--dur', `${15 + Math.random() * 14}s`);
+        orb.style.setProperty('--delay', `-${Math.random() * 20}s`);
+        orb.style.setProperty('--max-op', (0.28 + Math.random() * 0.28).toFixed(2));
+        ambientParticles.appendChild(orb);
+      }
+
+      const glyphs = ['✦', '♡', '✧', '·'];
+      for (let i = 0; i < 16; i++) {
+        const g = document.createElement('span');
+        g.className = 'ambient-glyph';
+        g.textContent = glyphs[i % glyphs.length];
+        g.style.left = `${Math.random() * 98}%`;
+        g.style.fontSize = `${10 + Math.random() * 12}px`;
+        g.style.color = i % 2 === 0 ? 'rgba(212, 175, 114, 0.7)' : 'rgba(13, 92, 99, 0.4)';
+        g.style.setProperty('--dur', `${13 + Math.random() * 12}s`);
+        g.style.setProperty('--delay', `-${Math.random() * 18}s`);
+        g.style.setProperty('--max-op', (0.4 + Math.random() * 0.35).toFixed(2));
+        ambientParticles.appendChild(g);
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // Sparkle & Heart Confetti Burst when tapping the wax seal
+    // -----------------------------------------------------------------
+    function triggerEnvelopeBurst() {
+      const rect = envelope.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+      const symbols = ['✦', '♥', '✨', '♡', '★'];
+      const colors = ['#D4AF72', '#0D5C63', '#EFE0BE', '#8ABEB7', '#083B40'];
+
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('span');
+        p.className = 'burst-particle';
+        p.textContent = symbols[i % symbols.length];
+        p.style.left = `${originX}px`;
+        p.style.top = `${originY}px`;
+        p.style.color = colors[i % colors.length];
+
+        const angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.25;
+        const dist = 70 + Math.random() * 115;
+        p.style.setProperty('--bx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--by', `${Math.sin(angle) * dist - 40}px`);
+        p.style.setProperty('--brot', `${(Math.random() - 0.5) * 260}deg`);
+        p.style.setProperty('--bdur', `${0.85 + Math.random() * 0.5}s`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1450);
+      }
+    }
+
+    // -----------------------------------------------------------------
+    // Gentle Web Audio API fallback chord chime (plays if sayo.mp3 isn't uploaded yet)
+    // -----------------------------------------------------------------
+    function playFallbackChime() {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const notes = [261.63, 329.63, 392.00, 493.88, 587.33];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.22);
+
+          gain.gain.setValueAtTime(0.0001, now + i * 0.22);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + i * 0.22 + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.22 + 2.6);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.22);
+          osc.stop(now + i * 0.22 + 2.8);
+        });
+      } catch (e) {
+        // Ignore if browser blocks audio context
+      }
+    }
+
+    function updateMusicUI(playing) {
+      isPlaying = playing;
+      if (playing) {
+        musicLabel.textContent = usingFallbackChime ? 'Chime Playing' : "Pause Sa'yo";
+        eqBars.classList.add('playing');
+      } else {
+        musicLabel.textContent = "Play Sa'yo";
+        eqBars.classList.remove('playing');
+      }
+    }
+
+    function showAudioNoticeTemporarily() {
+      audioNotice.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        audioNotice.classList.add('opacity-0', 'pointer-events-none');
+      }, 5200);
+    }
+
+    async function startAudio() {
+      bgMusic.volume = 0.65;
+      try {
+        await bgMusic.play();
+        usingFallbackChime = false;
+        updateMusicUI(true);
+      } catch (err) {
+        usingFallbackChime = true;
+        playFallbackChime();
+        updateMusicUI(true);
+        showAudioNoticeTemporarily();
+        setTimeout(() => {
+          if (usingFallbackChime) updateMusicUI(false);
+        }, 3800);
+      }
+    }
+
+    function openEnvelope() {
+      if (isOpened) return;
+      isOpened = true;
+      envelope.classList.add('opened');
+
+      triggerEnvelopeBurst();
+      startAudio();
+
+      musicToggle.classList.remove('opacity-0', 'pointer-events-none');
+
+      setTimeout(() => {
+        openingScreen.style.opacity = '0';
+        openingScreen.style.transform = 'translateY(-18px)';
+      }, 950);
+
+      setTimeout(() => {
+        openingScreen.classList.add('hidden');
+        revealedContent.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        revealSections.forEach((sec, idx) => {
+          setTimeout(() => {
+            sec.classList.add('is-visible');
+          }, 120 + idx * 240);
+        });
+      }, 1500);
+    }
+
+    function replayEnvelope() {
+      isOpened = false;
+      revealSections.forEach((sec) => sec.classList.remove('is-visible'));
+      revealedContent.classList.add('hidden');
+      openingScreen.classList.remove('hidden');
+      envelope.classList.remove('opened');
+      requestAnimationFrame(() => {
+        openingScreen.style.opacity = '1';
+        openingScreen.style.transform = 'translateY(0)';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Event listeners
+    initAmbientBackground();
+    envelope.addEventListener('click', openEnvelope);
+    envelope.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openEnvelope();
+      }
+    });
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying && !usingFallbackChime) {
+        bgMusic.pause();
+        updateMusicUI(false);
+      } else {
+        startAudio();
+      }
+    });
+
+    replayBtn.addEventListener('click', replayEnvelope);
+  </script>
+</body>
+</html>
